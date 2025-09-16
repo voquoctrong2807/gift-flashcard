@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Card Quà Tặng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            perspective: 1000px;
+        }
+
+        .flashcard {
+            width: 500px;
+            height: 550px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        /* Mặt trước */
+        .front {
+            background: #fff;            color: white;
+        }
+
+        .gift-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            color: #Fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .front h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        /* Mặt sau */
+        .back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .coupon-section {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .coupon-code {
+            background: white;
+            color: #667eea;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px dashed #667eea;
+            position: relative;
+        }
+
+        .discount-info {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .discount-info p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .discount-amount {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FFE66D;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .consultant-info {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .consultant-info h3 {
+            margin-bottom: 20px;
+            color: #FFE66D;
+            font-size: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .info-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .btn-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+        }
+
+        .btn-close:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .sparkle {
+            position: absolute;
+            animation: sparkle 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 20%; right: 10%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 1.5s; }
+
+        /* Responsive cho màn hình nhỏ */
+        @media (max-width: 480px) {
+            .flashcard {
+                width: 320px;
+                height: 520px;
+            }
+            
+            .card-face {
+                padding: 25px;
+            }
+            
+            .gift-icon {
+                font-size: 100px;
+            }
+            
+            .discount-amount {
+                font-size: 42px;
+            }
+            
+            .coupon-code {
+                font-size: 22px;
+                padding: 14px;
+            }
+            
+            .info-item {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flashcard" id="flashcard">
+            <!-- Mặt trước -->
+            <div class="card-face front">
+               
+                <div style="text-align:center; padding:20px; border-radius:14px;background-color:#fff;" ><img width="30%"src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReM1Am1vCxSsfR-OiIXq4kOZ6tOT_PV-myd6KuejjnefBkF0Bhr509WwA_uZGhcvWFizU&usqp=CAU"></div>
+                <div class="gift-icon">🎁</div>
+                
+
+                <h2 style="text-align:center;color:#1863ad">Quà Tặng Đặc Biệt<br>Khoản Ứng Vốn Dự Phòng Nextpay</h2>
+                <button class="btn-open" onclick="flipCard()">
+                    Bấm để nhận quà
+                </button>
+            </div>
+
+            <!-- Mặt sau -->
+            <div class="card-face back">
+                <div class="coupon-section">
+                    <div class="discount-info">
+                        <div class="discount-amount">Số tiền ứng vốn</div>
+                       
+                    </div>
+                    <div class="coupon-code">
+                        500.000.000 VND
+                    </div>
+                    <p style="text-align: center; font-size: 14px; opacity: 0.9; margin-top: 10px;">
+                        * Áp dụng đến 31/12/2025
+                    </p>
+                </div>
+
+                <div class="consultant-info">
+                    <h3>Thông tin liên hệ:</h3>
+                    <div class="info-item">
+                        <span class="info-icon">👤</span>
+                        <span>Nguyễn Văn An</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">💬</span>
+                        <span>Zalo: 0901 234 567</span>
+                    </div>
+                </div>
+
+                <button class="btn-close" onclick="flipCard()">
+                    Đóng lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const flashcard = document.getElementById('flashcard');
+            flashcard.classList.toggle('flipped');
+        }
+
+        // Có thể click vào bất kỳ đâu trên card để lật (ngoài các nút)
+        document.getElementById('flashcard').addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON') {
+                // Không làm gì nếu click vào nút
+                // Để nút xử lý riêng
+            }
+        });
+
+        // Copy mã giảm giá khi click vào
+        document.querySelector('.coupon-code').addEventListener('click', function(e) {
+            e.stopPropagation(); // Ngăn card lật khi click vào mã
+            
+            const code = this.textContent.trim();
+            navigator.clipboard.writeText(code).then(() => {
+                const original = this.textContent;
+                this.textContent = '✓ Đã sao chép!';
+                this.style.background = '#4CAF50';
+                this.style.color = 'white';
+                
+                setTimeout(() => {
+                    this.textContent = original;
+                    this.style.background = 'white';
+                    this.style.color = '#667eea';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
