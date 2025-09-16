@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flash Card Quà Tặng</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -21,9 +17,7 @@
             padding: 20px;
         }
 
-        .container {
-            perspective: 1000px;
-        }
+        .container { perspective: 1000px; }
 
         .flashcard {
             width: 500px;
@@ -34,9 +28,7 @@
             cursor: pointer;
         }
 
-        .flashcard.flipped {
-            transform: rotateY(180deg);
-        }
+        .flashcard.flipped { transform: rotateY(180deg); }
 
         .card-face {
             position: absolute;
@@ -54,7 +46,8 @@
 
         /* Mặt trước */
         .front {
-            background: #fff;            color: white;
+            background: #fff;
+            color: white;
         }
 
         .gift-icon {
@@ -70,7 +63,7 @@
 
         .btn-open {
             background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
-            color: #Fff;
+            color: #fff;
             border: none;
             padding: 15px 40px;
             font-size: 18px;
@@ -122,15 +115,8 @@
             position: relative;
         }
 
-        .discount-info {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        
-        .discount-info p {
-            font-size: 16px;
-            opacity: 0.95;
-        }
+        .discount-info { text-align: center; margin-bottom: 15px; }
+        .discount-info p { font-size: 16px; opacity: 0.95; }
 
         .discount-amount {
             font-size: 36px;
@@ -161,10 +147,7 @@
             font-size: 16px;
         }
 
-        .info-icon {
-            margin-right: 10px;
-            font-size: 20px;
-        }
+        .info-icon { margin-right: 10px; font-size: 20px; }
 
         .btn-close {
             background: rgba(255, 255, 255, 0.2);
@@ -178,54 +161,85 @@
             margin-top: 25px;
         }
 
-        .btn-close:hover {
-            background: white;
-            color: #667eea;
-        }
+        .btn-close:hover { background: white; color: #667eea; }
 
-        .sparkle {
-            position: absolute;
-            animation: sparkle 3s linear infinite;
-            opacity: 0;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 1; }
-        }
-
+        .sparkle { position: absolute; animation: sparkle 3s linear infinite; opacity: 0; }
+        @keyframes sparkle { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
         .sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
         .sparkle:nth-child(2) { top: 20%; right: 10%; animation-delay: 0.5s; }
         .sparkle:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 1s; }
         .sparkle:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 1.5s; }
 
-        /* Responsive cho màn hình nhỏ */
+        /* ADMIN UI */
+        .admin-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            display: none;            /* Ẩn mặc định, chỉ hiện khi vào chế độ admin */
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9999;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+        .admin-btn:hover { transform: translateY(-1px); }
+
+        .admin-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .admin-panel {
+            width: min(440px, 92vw);
+            background: #ffffff;
+            color: #1f2937;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .admin-panel h3 { margin-bottom: 12px; font-size: 18px; color: #111827; }
+        .field { margin: 10px 0 16px; }
+        .field label { display: block; font-size: 13px; color: #374151; margin-bottom: 6px; }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+            outline: none;
+        }
+        .panel-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+        .btn {
+            border: none; cursor: pointer; border-radius: 10px;
+            padding: 10px 14px; font-weight: 600;
+        }
+        .btn.save { background: #1663ad; color: #fff; }
+        .btn.reset { background: #f3f4f6; color: #111827; }
+        .btn.close { background: #e5e7eb; color: #111827; }
+
+        /* Responsive */
         @media (max-width: 480px) {
-            .flashcard {
-                width: 320px;
-                height: 520px;
-            }
-            
-            .card-face {
-                padding: 25px;
-            }
-            
-            .gift-icon {
-                font-size: 100px;
-            }
-            
-            .discount-amount {
-                font-size: 42px;
-            }
-            
-            .coupon-code {
-                font-size: 22px;
-                padding: 14px;
-            }
-            
-            .info-item {
-                font-size: 14px;
-            }
+            .flashcard { width: 320px; height: 520px; }
+            .card-face { padding: 25px; }
+            .gift-icon { font-size: 100px; }
+            .discount-amount { font-size: 42px; }
+            .coupon-code { font-size: 22px; padding: 14px; }
+            .info-item { font-size: 14px; }
         }
     </style>
 </head>
@@ -234,15 +248,12 @@
         <div class="flashcard" id="flashcard">
             <!-- Mặt trước -->
             <div class="card-face front">
-               
-                <div style="text-align:center; padding:20px; border-radius:14px;background-color:#fff;" ><img width="30%"src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReM1Am1vCxSsfR-OiIXq4kOZ6tOT_PV-myd6KuejjnefBkF0Bhr509WwA_uZGhcvWFizU&usqp=CAU"></div>
+                <div style="text-align:center; padding:20px; border-radius:14px;background-color:#fff;">
+                    <img width="30%" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReM1Am1vCxSsfR-OiIXq4kOZ6tOT_PV-myd6KuejjnefBkF0Bhr509WwA_uZGhcvWFizU&usqp=CAU" alt="logo">
+                </div>
                 <div class="gift-icon">🎁</div>
-                
-
                 <h2 style="text-align:center;color:#1863ad">Quà Tặng Đặc Biệt<br>Khoản Ứng Vốn Dự Phòng Nextpay</h2>
-                <button class="btn-open" onclick="flipCard()">
-                    Bấm để nhận quà
-                </button>
+                <button class="btn-open" onclick="flipCard()">Bấm để nhận quà</button>
             </div>
 
             <!-- Mặt sau -->
@@ -250,11 +261,8 @@
                 <div class="coupon-section">
                     <div class="discount-info">
                         <div class="discount-amount">Số tiền ứng vốn</div>
-                       
                     </div>
-                    <div class="coupon-code">
-                        500.000.000 VND
-                    </div>
+                    <div class="coupon-code">500.000.000 VND</div>
                     <p style="text-align: center; font-size: 14px; opacity: 0.9; margin-top: 10px;">
                         * Áp dụng đến 31/12/2025
                     </p>
@@ -264,46 +272,63 @@
                     <h3>Thông tin liên hệ:</h3>
                     <div class="info-item">
                         <span class="info-icon">👤</span>
-                        <span>Nguyễn Văn An</span>
+                        <span id="contactName">Nguyễn Văn An</span>
                     </div>
                     <div class="info-item">
                         <span class="info-icon">💬</span>
-                        <span>Zalo: 0901 234 567</span>
+                        <span>Zalo: <span id="contactZalo">0901 234 567</span></span>
                     </div>
                 </div>
 
-                <button class="btn-close" onclick="flipCard()">
-                    Đóng lại
-                </button>
+                <button class="btn-close" onclick="flipCard()">Đóng lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút quản trị (ẩn mặc định) -->
+    <button id="adminBtn" class="admin-btn" title="Quản trị (Ctrl+Shift+A)">⚙</button>
+
+    <!-- Modal quản trị -->
+    <div id="adminModal" class="admin-modal" aria-hidden="true">
+        <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+            <h3 id="adminTitle">Chỉnh sửa thông tin liên hệ</h3>
+            <div class="field">
+                <label for="adminName">Họ tên</label>
+                <input type="text" id="adminName" placeholder="Nhập họ tên">
+            </div>
+            <div class="field">
+                <label for="adminZalo">Zalo (số điện thoại)</label>
+                <input type="text" id="adminZalo" placeholder="VD: 0901 234 567">
+            </div>
+            <div class="panel-actions">
+                <button class="btn reset" id="btnReset">Khôi phục mặc định</button>
+                <button class="btn close" id="btnClose">Đóng</button>
+                <button class="btn save" id="btnSave">Lưu</button>
             </div>
         </div>
     </div>
 
     <script>
+        /* ====== Logic thẻ quà ====== */
         function flipCard() {
             const flashcard = document.getElementById('flashcard');
             flashcard.classList.toggle('flipped');
         }
 
-        // Có thể click vào bất kỳ đâu trên card để lật (ngoài các nút)
         document.getElementById('flashcard').addEventListener('click', function(e) {
             if (e.target.tagName !== 'BUTTON') {
-                // Không làm gì nếu click vào nút
                 // Để nút xử lý riêng
             }
         });
 
-        // Copy mã giảm giá khi click vào
         document.querySelector('.coupon-code').addEventListener('click', function(e) {
             e.stopPropagation(); // Ngăn card lật khi click vào mã
-            
             const code = this.textContent.trim();
             navigator.clipboard.writeText(code).then(() => {
                 const original = this.textContent;
                 this.textContent = '✓ Đã sao chép!';
                 this.style.background = '#4CAF50';
                 this.style.color = 'white';
-                
                 setTimeout(() => {
                     this.textContent = original;
                     this.style.background = 'white';
@@ -311,6 +336,96 @@
                 }, 2000);
             });
         });
+
+        /* ====== ADMIN: Chỉnh sửa thông tin liên hệ ====== */
+        const contactNameEl = document.getElementById('contactName');
+        const contactZaloEl = document.getElementById('contactZalo');
+
+        const adminBtn   = document.getElementById('adminBtn');
+        const adminModal = document.getElementById('adminModal');
+        const adminName  = document.getElementById('adminName');
+        const adminZalo  = document.getElementById('adminZalo');
+        const btnSave    = document.getElementById('btnSave');
+        const btnClose   = document.getElementById('btnClose');
+        const btnReset   = document.getElementById('btnReset');
+
+        // Lưu giá trị mặc định ban đầu để có thể khôi phục
+        const defaultName = contactNameEl.textContent.trim();
+        const defaultZalo = contactZaloEl.textContent.trim();
+
+        function applyContactFromStorage() {
+            const name = localStorage.getItem('contactName');
+            const zalo = localStorage.getItem('contactZalo');
+            if (name) contactNameEl.textContent = name;
+            if (zalo) contactZaloEl.textContent = zalo;
+        }
+
+        function openAdmin() {
+            adminName.value = (localStorage.getItem('contactName') || contactNameEl.textContent).trim();
+            adminZalo.value = (localStorage.getItem('contactZalo') || contactZaloEl.textContent).trim();
+            adminModal.style.display = 'flex';
+            adminModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeAdmin() {
+            adminModal.style.display = 'none';
+            adminModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function saveAdmin() {
+            const name = adminName.value.trim();
+            const zalo = adminZalo.value.trim();
+            localStorage.setItem('contactName', name || defaultName);
+            localStorage.setItem('contactZalo', zalo || defaultZalo);
+            applyContactFromStorage();
+            closeAdmin();
+        }
+
+        function resetAdmin() {
+            localStorage.removeItem('contactName');
+            localStorage.removeItem('contactZalo');
+            contactNameEl.textContent = defaultName;
+            contactZaloEl.textContent = defaultZalo;
+            adminName.value = defaultName;
+            adminZalo.value = defaultZalo;
+        }
+
+        // Hiển thị nút admin nếu có #admin trong URL hoặc đã bật trước đó
+        function showAdminIfNeeded() {
+            const hashAdmin   = (location.hash || '').toLowerCase().includes('admin');
+            const storedAdmin = localStorage.getItem('isAdmin') === 'true';
+            if (hashAdmin || storedAdmin) {
+                adminBtn.style.display = 'flex';
+            }
+        }
+
+        // Toggle nhanh bằng phím tắt: Ctrl + Shift + A
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                const isShown = adminBtn.style.display === 'flex';
+                adminBtn.style.display = isShown ? 'none' : 'flex';
+                if (isShown) {
+                    localStorage.removeItem('isAdmin');
+                } else {
+                    localStorage.setItem('isAdmin', 'true');
+                }
+            }
+        });
+
+        // Gán sự kiện cho các nút admin
+        adminBtn.addEventListener('click', (e) => { e.stopPropagation(); openAdmin(); });
+        btnClose.addEventListener('click', closeAdmin);
+        btnSave.addEventListener('click', saveAdmin);
+        btnReset.addEventListener('click', resetAdmin);
+
+        // Đóng modal khi click ra ngoài panel
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) closeAdmin();
+        });
+
+        // Khởi tạo
+        applyContactFromStorage();
+        showAdminIfNeeded();
     </script>
 </body>
 </html>
